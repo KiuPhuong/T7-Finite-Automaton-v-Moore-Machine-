@@ -1,0 +1,14 @@
+{
+ "name": "vending_15k",
+ "alphabet": ["5", "10", "R"],
+ "start": "S0",
+ "states": {
+  "S0":  {"out": "WAIT",             "next": {"5": "S5",  "10": "S10", "R": "S0"}},
+  "S5":  {"out": "HAVE5",            "next": {"5": "S10", "10": "D",   "R": "F5"}},
+  "S10": {"out": "HAVE10",           "next": {"5": "D",   "10": "D5",  "R": "F10"}},
+  "D":   {"out": "DISPENSE",         "next": {"5": "S5",  "10": "S10", "R": "S0"}},
+  "D5":  {"out": "DISPENSE+CHANGE5", "next": {"5": "S5",  "10": "S10", "R": "S0"}},
+  "F5":  {"out": "REFUND5",          "next": {"5": "S5",  "10": "S10", "R": "S0"}},
+  "F10": {"out": "REFUND10",         "next": {"5": "S5",  "10": "S10", "R": "S0"}}
+ }
+}
